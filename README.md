@@ -2,7 +2,7 @@
 
 Official PyTorch implementation of **S³O**, a selective spatial-spectral
 operator for cross-scale hyperspectral image (HSI) and multispectral image
-(MSI) fusion, accepted to **CVPR 2026**.
+(MSI) fusion, accepted to **Findings of CVPR 2026**.
 
 **Authors.** Jieyuan Pei¹\*, Wei Li¹\*, Zhuoxuan Li², Junwei Zhu¹,
 Meiyi Lu¹, Jiawei Jiang¹, Chenyu Wang¹, Jianwei Zheng¹†
@@ -267,7 +267,7 @@ citation metadata is also provided in [`CITATION.cff`](CITATION.cff).
   title     = {{S$^3$O}: Selective Spatial-Spectral Operator for Cross-Scale Fusion},
   author    = {Pei, Jieyuan and Li, Wei and Li, Zhuoxuan and Zhu, Junwei and
                Lu, Meiyi and Jiang, Jiawei and Wang, Chenyu and Zheng, Jianwei},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  booktitle = {Findings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   year      = {2026}
 }
 ```

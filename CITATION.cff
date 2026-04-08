@@ -34,7 +34,7 @@ preferred-citation:
   title: "S3O: Selective Spatial-Spectral Operator for Cross-Scale Fusion"
   year: 2026
   conference:
-    name: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+    name: "Findings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
   authors:
     - family-names: "Pei"
       given-names: "Jieyuan"
