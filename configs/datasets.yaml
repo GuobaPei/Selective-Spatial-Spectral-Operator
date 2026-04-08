@@ -1,0 +1,17 @@
+# Dataset root configuration for S3O
+#
+# Update the paths below to point to your local dataset copies.
+# Relative paths are resolved with respect to the project root.
+
+cave:
+  train_root: "data/CAVE/Train"
+  test_root: "data/CAVE/Test"
+
+harvard:
+  train_root: "data/Harvard/Train"
+  test_root: "data/Harvard/Test"
+
+chikusei:
+  train_h5: "data/Chikusei/train_Chikusei.h5"
+  test_h5: "data/Chikusei/test_Chikusei.h5"
+
