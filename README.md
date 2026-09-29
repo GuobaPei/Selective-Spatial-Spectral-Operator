@@ -1,15 +1,31 @@
+<div align="center">
+
 # S³O: Selective Spatial-Spectral Operator for Cross-Scale Fusion
 
-Official PyTorch implementation of **S³O**, a selective spatial-spectral
-operator for cross-scale hyperspectral image (HSI) and multispectral image
-(MSI) fusion, accepted to **Findings of CVPR 2026**.
+[![Findings of CVPR 2026](https://img.shields.io/badge/CVPR_2026-Findings-e4372e?style=flat-square)](https://openaccess.thecvf.com/content/CVPR2026F/html/Pei_S3O_Selective_Spatial-Spectral_Operator_for_Cross-Scale_Fusion_CVPRF_2026_paper.html)
+[![Paper](https://img.shields.io/badge/Paper-CVF_Open_Access-1f6feb?style=flat-square)](https://openaccess.thecvf.com/content/CVPR2026F/html/Pei_S3O_Selective_Spatial-Spectral_Operator_for_Cross-Scale_Fusion_CVPRF_2026_paper.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7fbf3f?style=flat-square)](LICENSE)
+[![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 
-**Authors.** Jieyuan Pei¹\*, Wei Li¹\*, Zhuoxuan Li², Junwei Zhu¹,
+**Jieyuan Pei**¹\*, Wei Li¹\*, Zhuoxuan Li², Junwei Zhu¹,
 Meiyi Lu¹, Jiawei Jiang¹, Chenyu Wang¹, Jianwei Zheng¹†
 
 ¹ Zhejiang University of Technology &nbsp;&nbsp; ² Tongji University
 &nbsp;&nbsp; \* Equal contribution &nbsp;&nbsp; † Corresponding author
 (`zjw@zjut.edu.cn`)
+
+</div>
+
+Official PyTorch implementation of **S³O**, a selective spatial-spectral
+operator for cross-scale hyperspectral image (HSI) and multispectral image
+(MSI) fusion, accepted to **Findings of CVPR 2026**.
+
+> **TL;DR.** A cheap separable Star interaction handles most pixels; a
+> parameter-free interaction score sends only the hard locations to a shared
+> enhancement head. S³O gains 0.3–0.4 dB over the strongest baselines on CAVE
+> and Harvard and up to 1.2–1.4 dB on Chikusei under comparable FLOPs, runs up
+> to 4× cheaper than heavy Transformer / Mamba-style models, and transfers to
+> unseen resolutions without retraining (from the paper's abstract).
 
 <p align="center">
   <img src="assets/pipeline.png" alt="Overview of the S3O backbone and the S3O block with the hard-location selection mechanism" width="100%"/>
@@ -44,11 +60,31 @@ generalization (training at one scale, evaluating at others).
 on CAVE x4. (Right) Relative log-amplitudes of spectral feature maps between
 the reconstructed image and the ground truth.</em></p>
 
+## Results
+
+PSNR (dB) from Table 1 of the paper (in-distribution scales), higher is
+better. Parameters and FLOPs are the values reported for CAVE; SAM, ERGAS,
+SSIM and the cross-scale results are in the paper.
+
+| Method | Params (M) | FLOPs (G) | CAVE ×4 | CAVE ×8 | Harvard ×4 | Harvard ×8 | Chikusei ×4 | Chikusei ×8 |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|
+| DHIF (2022) | 22.39 | 3468.93 | 52.01 | 50.18 | 48.26 | 47.97 | 42.71 | 42.10 |
+| PSRT (2023) | 0.26 | 67.23 | 51.43 | 49.23 | 48.21 | 47.17 | 44.60 | 42.05 |
+| DSPNet (2023) | 6.06 | 422.19 | 52.08 | 50.23 | 48.84 | 48.00 | 39.19 | 41.95 |
+| MIMO (2024) | 4.98 | 98.08 | 51.60 | 49.30 | 48.91 | 48.11 | 44.62 | 41.60 |
+| KNLConv (2024) | 1.32 | 170.90 | 51.92 | 48.66 | 48.73 | 47.89 | 43.48 | 42.00 |
+| OTIAS (2025) | 2.99 | 558.22 | 52.43 | 49.94 | 49.08 | 46.77 | 43.78 | 42.20 |
+| SRLFNet (2025) | 1.33 | 81.22 | 52.05 | 49.97 | 49.02 | 47.41 | 44.15 | 42.05 |
+| **S³O** | 1.40 | 79.10 | **52.77** | **50.30** | **49.28** | **49.22** | **46.02** | **42.40** |
+
 > Pull requests, bug reports, and reproduction notes are welcome.
 
 ---
 
 ## Project Layout
+
+<details>
+<summary>Show the file tree</summary>
 
 ```
 S3O-release/
@@ -84,6 +120,8 @@ S3O-release/
 ├── LICENSE                    # MIT
 └── CITATION.cff               # Machine-readable citation metadata
 ```
+
+</details>
 
 ---
 
@@ -254,7 +292,7 @@ python demo.py \
 Released under the MIT License. See [`LICENSE`](LICENSE) for the full text.
 
 The embedded PyPHER source in `data/Pypher.py` retains its original BSD
-license. The S³O code does not incorporate any other third-party source
+license (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). The S³O code does not incorporate any other third-party source
 beyond the dependencies listed in `requirements.txt`.
 
 ## Citation

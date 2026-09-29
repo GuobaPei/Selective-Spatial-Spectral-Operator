@@ -1,7 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Jieyuan Pei, Wei Li, Zhuoxuan Li, Junwei Zhu,
-                    Meiyi Lu, Jiawei Jiang, Chenyu Wang, and Jianwei Zheng
+Copyright (c) 2026 Jieyuan Pei, Wei Li, Zhuoxuan Li, Junwei Zhu, Meiyi Lu, Jiawei Jiang, Chenyu Wang, and Jianwei Zheng
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
-----------------------------------------------------------------------------
-
-Third-party notice
-------------------
-
-This repository embeds a small portion of PyPHER (Python-based PSF
-Homogenization kERnels) by Alexandre Boucaud, originally distributed under
-the BSD license, in `data/Pypher.py`. The original copyright header is
-preserved at the top of that file. PyPHER's BSD license applies to that
-file in addition to the MIT license that covers the rest of the project.
