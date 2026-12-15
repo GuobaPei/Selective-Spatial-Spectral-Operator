@@ -48,6 +48,7 @@ def test(args):
     opt.sizeI = 1024
     opt.kernel_type = 'gaussian_blur'
     opt.data_path = data_path
+    opt.testset_num = None  # all test images
     
     test_dataset = harvard_dataset(opt, test_HR_HSI, test_HR_MSI, istrain=False)
     test_loader = tud.DataLoader(test_dataset, batch_size=1, num_workers=1)

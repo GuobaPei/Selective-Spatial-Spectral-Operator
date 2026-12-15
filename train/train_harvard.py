@@ -65,6 +65,7 @@ def evaluate_at_sf(opt, model_path, sf, device='cuda'):
     opt_eval = EvalOpt()
     opt_eval.sf = sf
     opt_eval.data_path = str(data_root)
+    opt_eval.testset_num = None  # all test images
     opt_eval.sizeI = 1024
     opt_eval.kernel_type = 'gaussian_blur'
     

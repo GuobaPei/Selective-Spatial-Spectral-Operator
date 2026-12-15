@@ -82,6 +82,8 @@ def evaluate_at_sf(opt, model_path, sf, device='cuda'):
         pass
     opt_eval = EvalOpt()
     opt_eval.sf = sf
+    opt_eval.data_path = str(data_root)
+    opt_eval.testset_num = len(test_file_list)
     opt_eval.sizeI = 512
     opt_eval.kernel_type = 'gaussian_blur'
     
@@ -405,7 +407,7 @@ if __name__ == "__main__":
     parser.add_argument('--lr', type=float, default=0.0006, help='Learning rate')
     parser.add_argument('--milestones', type=int, nargs='+', default=[200, 400, 600, 800],
                        help='Learning rate decay milestones')
-    parser.add_argument('--gamma', type=float, default=0.9, help='Learning rate decay factor')
+    parser.add_argument('--gamma', type=float, default=0.8, help='Learning rate decay factor')
     parser.add_argument('--seed', type=int, default=24, help='Random seed')
     
     # Progressive enhancement (rho schedule)

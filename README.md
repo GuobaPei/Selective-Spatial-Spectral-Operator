@@ -162,6 +162,11 @@ customized via `configs/datasets.yaml`).
 | Harvard  | 31    | 1040 x 1392 | `<root>/{i}.mat` with keys `HS` (HSI) and `HRMS` (RGB)          |
 | Chikusei | 128   | 512 x 512   | `train_Chikusei.h5` / `test_Chikusei.h5` with `GT` and `RGB` datasets |
 
+For CAVE, the 20 training and 12 test scenes are listed in `data/splits/CAVE/Train.txt` and `Test.txt`; put each
+file in the matching folder. Each `HSI/{name}.mat` holds `hsi`, the 31 PNG bands of the scene divided by 65535
+(`watercolors` is stored in 8 bits and divided by 255), and each `RGB/{name}.mat` holds `rgb`, an RGB image
+synthesized from it with a camera spectral response. The LR-HSI is not stored: the loaders make it on the fly.
+
 ### Configure dataset paths
 
 You can either edit `configs/datasets.yaml` directly or run the helper:
@@ -192,6 +197,8 @@ python train/train_cave.py \
   --sf 4 \
   --epochs 1000
 ```
+
+`--gamma` defaults to 0.8, the learning-rate decay of the CAVE ×4 model in Table 1.
 
 ### Harvard (x4)
 
@@ -274,6 +281,22 @@ python demo.py \
   --compute_metrics \
   --output sr_result.mat
 ```
+
+---
+
+## Implementation Notes
+
+The released code is the reference. Where the supplementary material describes the setup differently, follow
+the code:
+
+- CAVE uses 20 training and 12 test scenes (the supplementary says 22 and 10).
+- The LR-HSI is an s×s Gaussian blur with σ = 2, applied by FFT with a circular boundary, followed by taking
+  every s-th pixel starting at index s/2−1. There is no bicubic downsampling.
+- CAVE bands are not normalized by their maxima: the HSI is the PNG values divided by 65535.
+- Training runs in FP32 without gradient clipping.
+- An epoch is 20,000 random 64×64 crops, i.e. 400 iterations at batch size 50.
+- `train_cave.py` keeps the checkpoint with the best mean PSNR on the test images, evaluated every two epochs
+  (`BestModel.pth`); `test_cave.py` reports that checkpoint.
 
 ---
 
