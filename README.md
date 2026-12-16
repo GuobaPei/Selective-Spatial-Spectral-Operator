@@ -4,6 +4,7 @@
 
 [![Findings of CVPR 2026](https://img.shields.io/badge/CVPR_2026-Findings-e4372e?style=flat-square)](https://openaccess.thecvf.com/content/CVPR2026F/html/Pei_S3O_Selective_Spatial-Spectral_Operator_for_Cross-Scale_Fusion_CVPRF_2026_paper.html)
 [![Paper](https://img.shields.io/badge/Paper-CVF_Open_Access-1f6feb?style=flat-square)](https://openaccess.thecvf.com/content/CVPR2026F/html/Pei_S3O_Selective_Spatial-Spectral_Operator_for_Cross-Scale_Fusion_CVPRF_2026_paper.html)
+[![Checkpoints](https://img.shields.io/badge/Checkpoints-Hugging_Face-ffcc4d?style=flat-square)](https://huggingface.co/pei2333/S3O)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7fbf3f?style=flat-square)](LICENSE)
 [![PyTorch](https://img.shields.io/badge/PyTorch-ee4c2c?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 
@@ -262,6 +263,29 @@ python test/test_chikusei.py \
   --checkpoint experiments/S3O_Chikusei/8/checkpoint/BestModel.pth \
   --dataset_config configs/datasets.yaml \
   --sf 8
+```
+
+---
+
+## Pretrained Checkpoints
+
+CAVE ×4 and ×8 checkpoints are on Hugging Face: [pei2333/S3O](https://huggingface.co/pei2333/S3O). They were
+retrained with `train/train_cave.py` as released (the CAVE command under Training, with `--sf 4` or `--sf 8`).
+
+| Scale | `BestModel.pth` PSNR | `model_1000.pth` PSNR | Table 1 |
+|-------|----------------------|-----------------------|---------|
+| ×4    | 52.74                | 52.72                 | 52.77   |
+| ×8    | 50.37                | 50.27                 | 50.30   |
+
+`BestModel.pth` is the checkpoint `train_cave.py` keeps (best mean PSNR on the test images, checked every two
+epochs); `model_1000.pth` is the last epoch. The model card gives SSIM, SAM and ERGAS and holds the training logs and
+test outputs.
+
+```bash
+python test/test_cave.py \
+  --checkpoint /path/to/cave_x4/BestModel.pth \
+  --dataset_config configs/datasets.yaml \
+  --sf 4
 ```
 
 ---
